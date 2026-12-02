@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotion Predictor</title>
+  <!-- Emotion colours are filled in by app.py from emotions.py. -->
+  <style>
+    :root {
+      {{ css_vars }}
+    }
+  </style>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Emotion Predictor</h1>
+      <p class="subtitle">
+        Type a sentence and see which emotion it most likely expresses. It works by
+        matching words and phrases against fixed lists, so it can't read context or
+        tone. Treat the answer as a rough guess.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="input-label">
+      <form id="analyze-form" novalidate>
+        <label id="input-label" for="text-input">Type a sentence or short paragraph</label>
+        <textarea id="text-input" name="text" rows="6" maxlength="{{ max_chars }}"
+                  placeholder="For example: I'm extremely happy because I got amazing results, but I'm also nervous."></textarea>
+        <div class="form-row">
+          <span id="char-count" class="muted">0 / {{ max_chars }}</span>
+          <button type="submit" id="analyze-btn" class="btn btn-primary">Analyze Emotion</button>
+        </div>
+        <p id="error-message" class="error" role="alert" hidden></p>
+      </form>
+
+      <ul class="legend" aria-label="Emotion colours">
+        {{ legend }}
+      </ul>
+    </section>
+
+    <section id="results" class="card" aria-live="polite" hidden>
+      <h2>Result</h2>
+      <div class="result-head">
+        <span id="result-badge" class="badge"></span>
+        <span id="result-secondary" class="muted"></span>
+      </div>
+
+      <h3>Your text with detected patterns highlighted</h3>
+      <div id="highlighted" class="highlighted"></div>
+
+      <p id="result-disclaimer" class="disclaimer"></p>
+    </section>
+
+    <footer class="footer muted">
+      Everything runs on your own computer. Matching is done by a hand-written DFA, not machine learning.
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
